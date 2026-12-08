@@ -117,8 +117,8 @@
       <p style="font-size:16px;line-height:1.75;color:#5C5A54;margin:0 0 24px;">LegacyTrackr is <strong style="color:#1A1A18;">$2,500 a year, or $250 a month.</strong> One flat price, no tiers, no feature gating, no per-seat math.</p>
 
       <div style="background:#FFFFFF;border:1px solid #E5E2DA;border-radius:12px;padding:24px;">
-        <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A8923F;margin-bottom:10px;">Current offer</div>
-        <p style="font-size:15px;line-height:1.7;color:#5C5A54;margin:0;">Up to 2.5 hours of setup help, included, so you never start from a blank form. Try it at no cost for {{ freeMonths }} months on monthly, or take 25% off your first year annual. Booking the call costs nothing and takes no card.</p>
+        <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#A8923F;margin-bottom:10px;">Included</div>
+        <p style="font-size:15px;line-height:1.7;color:#5C5A54;margin:0;">Up to 2.5 hours of setup help, included, so you never start from a blank form. Booking the call costs nothing and takes no card.</p>
       </div>
 
       <a href="{{ calHref }}" onClick="{{ book }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;box-sizing:border-box;margin-top:32px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:17px;line-height:1;padding:18px 28px;border-radius:4px;background:#C9A84C;color:#0B1D3A;text-decoration:none;border:1px solid #C9A84C;transition:background 120ms ease;" style-hover="background:#D4BA6A;border-color:#D4BA6A;">Book your setup call</a>
@@ -179,7 +179,7 @@
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,58,0.6),rgba(11,29,58,0.8));"></div>
     <div style="position:relative;z-index:2;max-width:620px;margin:0 auto;text-align:center;">
       <h2 style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:36px;line-height:1.15;color:#FFFFFF;margin:0 0 14px;text-wrap:pretty;">The greatest gift you leave behind is not money; it's <em style="color:#D4BA6A;">clarity</em> for those you love.</h2>
-      <p style="font-size:16px;line-height:1.65;color:rgba(255,255,255,0.75);margin:0 0 28px;">Book a setup call. Up to 2.5 hours of help included, and your first {{ freeMonths }} months at no cost.</p>
+      <p style="font-size:16px;line-height:1.65;color:rgba(255,255,255,0.75);margin:0 0 28px;">Book a setup call. Up to 2.5 hours of help included.</p>
       <a href="{{ calHref }}" onClick="{{ book }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;box-sizing:border-box;margin:0 auto;font-family:'DM Sans',sans-serif;font-weight:600;font-size:17px;line-height:1;padding:18px 28px;border-radius:4px;background:#C9A84C;color:#0B1D3A;text-decoration:none;border:1px solid #C9A84C;transition:background 120ms ease;" style-hover="background:#D4BA6A;border-color:#D4BA6A;">Book your setup call</a>
       <p style="font-size:14px;line-height:1.55;color:rgba(255,255,255,0.7);margin:14px auto 0;max-width:420px;">We'll start mapping it out together on the call.</p>
       <div style="margin-top:16px;"><a href="{{ signupHref }}" onClick="{{ signup }}" style="font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.45);padding-bottom:2px;">Or start on your own &rarr;</a></div>
@@ -203,7 +203,7 @@
   <div style="{{ stickyStyle }}">
     <div style="width:100%;max-width:620px;margin:0 auto;">
       <a href="{{ calHref }}" onClick="{{ book }}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;font-family:'DM Sans',sans-serif;font-weight:600;font-size:16px;line-height:1;padding:15px 24px;border-radius:4px;background:#C9A84C;color:#0B1D3A;text-decoration:none;border:1px solid #C9A84C;">Book your setup call</a>
-      <div style="text-align:center;font-size:12px;color:rgba(255,255,255,0.6);margin-top:7px;">No obligation · {{ freeMonths }} months at no cost</div>
+      <div style="text-align:center;font-size:12px;color:rgba(255,255,255,0.6);margin-top:7px;">No obligation</div>
     </div>
   </div>
 
@@ -222,7 +222,6 @@ class Component extends DCLogic {
     return {
       CAL_COM_EVENT_URL: 'https://cal.com/legacytrackr/legacytrackr-setup-session',
       SIGNUP_BASE_URL:   'https://app.legacytrackr.com/signup',
-      SIGNUP_CAMPAIGN:   'setup3', // reusing the setup3 coupon config; swap if a new campaign key is minted
       SETUP_ENDPOINT:    'https://ffrqhefpkmocgffnolkn.supabase.co/functions/v1/setup-request',
     };
   }
@@ -262,7 +261,6 @@ class Component extends DCLogic {
 
   signupHref() {
     var out = new URLSearchParams();
-    out.set('campaign', this.CFG.SIGNUP_CAMPAIGN);
     var fwd = this.forwardParams();
     fwd.forEach(function (v, k) { out.set(k, v); });
     if (!out.get('src')) out.set('src', 'landing_familyoffice');
@@ -341,7 +339,7 @@ class Component extends DCLogic {
     var faqData = [
       { q: 'Is this like hiring a family office?', a: 'No. A family office is people; this is software. LegacyTrackr does the record-keeping heart of the job: one private place for every holding, document, and instruction, without analysts, committees, or a six-figure budget. You stay the decision maker.' },
       { q: 'Is this advisor software?', a: 'No. It is yours. Advisors can be granted a view if you want them to have one, and only of what you choose. Nothing about your picture routes through anyone else\'s platform or business model.' },
-      { q: 'What does it cost, and is a card required?', a: 'One simple flat price: $250 a month or $2,500 a year, no tiers or feature gating. Right now you can try it at no cost for ' + months + ' months on monthly, or get 25% off annual. If you start on your own, a card is required and you can cancel anytime. We walk through all of it on the call so there are no surprises.' },
+      { q: 'What does it cost, and is a card required?', a: 'One simple flat price: $250 a month or $2,500 a year, no tiers or feature gating. If you start on your own, a card is required and you can cancel anytime. We walk through all of it on the call so there are no surprises.' },
       { q: 'How private is my data, and who can see it?', a: 'Your data is yours. It is encrypted in transit and at rest, and the most sensitive details, like account numbers and access information, are individually encrypted on top of that. We never sell it or use it for advertising. If you link a brokerage or bank account, the connection is read-only and goes through Plaid, so you never give us a password and nothing can move money. You decide who ever sees it, and you can keep it entirely to yourself.' },
       { q: 'Do I have to enter everything myself?', a: 'No. We get on a call and do it together, so you are never staring at a blank form alone. Some people want a quick walkthrough, others want more hands-on help, and full-service setup is available if you would rather we take it on.' },
       { q: 'How much work is it to keep current?', a: 'Less than most people expect. A few hours a quarter keeps the picture current, and your accountant or assistant can do most of it with scoped access. You approve everything.' },
